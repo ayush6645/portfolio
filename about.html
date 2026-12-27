@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · Gyan Gupta</title>
+  <meta name="description" content="Gyan Gupta is an AI Engineer in Pune who works on speech models, agents and secure data tools.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="about">
+<main class="wrap section">
+  <div class="double"></div>
+  <div class="section-head"><span></span><h2>Profile</h2><span class="mono">About me</span></div>
+  <div class="portrait-row">
+    <div>
+      <h1>I like AI you can <em>check.</em></h1>
+      <p class="intro">I build speech models, agents and the systems around them, and I measure them before I trust them.</p>
+      <a class="button" href="Gyan-Gupta-Resume.pdf" target="_blank">Résumé (PDF)</a>
+    </div>
+    <figure class="plate"><div class="frame"><img src="assets/gyan.jpg" alt="Gyan Gupta in a navy suit, arms crossed"><i class="dots"></i></div><figcaption><b>Fig. 1</b> That is me, in Pune.</figcaption></figure>
+  </div>
+
+  <article class="long">
+    <p>Most of my work starts with something messy: a phone call in two languages, a full inbox, a two-hour lecture. My job is to turn it into something a person can use, and to know how often the machine gets it wrong.</p>
+    <h2>Teaching a model to listen</h2>
+    <p>At Brickfolio I own a transcription pipeline that handles <mark>about 2,000 calls a day</mark>. It separates the speakers first, then writes the text. Better caching helped cut its cost by 68%.</p>
+    <p>I also fine-tuned a 1.2-billion-parameter speech model on 37 hours of calls in six languages. The Hindi word error rate fell <mark>from 1.61 to 0.24</mark>. Marathi is still the weakest language, so I am training it again on more data.</p>
+    <blockquote>“If the video does not cover it, the AI should say so.”</blockquote>
+    <h2>anukram, my own project</h2>
+    <p>anukram turns a topic into a study plan with dates, videos and quizzes. A second AI call checks answers and solves every quiz question before a learner sees it. It is live, and it has <mark>140 automated tests</mark>.</p>
+    <h2>Keeping data safe</h2>
+    <p>I built and shipped a tool that lets staff ask questions about company data in plain language. Every person signs in, every request is checked, and the tool can only read views without personal details.</p>
+  </article>
+
+  <section class="section">
+    <div class="double"></div>
+    <div class="section-head"><span class="mono red-text">01</span><h2>The record</h2><span class="mono">Work and study</span></div>
+    <h2 class="headline reveal">Every role, <em>in order.</em></h2>
+    <div class="job reveal"><p>Apr 2026 — Now</p><div>
+      <span class="mono red-text">Full-time · Pune</span><h3>Junior AI Engineer</h3><p>Brickfolio Pvt. Ltd. Joined as GenAI Intern, promoted in July 2026.</p>
+      <ul class="bullets">
+        <li>Cut transcription cost by 68% on a pipeline that handles about 2,000 calls a day.</li>
+        <li>Fine-tuned and released a self-hosted speech model for six languages.</li>
+        <li>Shipped an MCP server so staff can ask questions about CRM data from ChatGPT or Claude, with about 50% fewer tokens.</li>
+        <li>Built an email agent for the company Director that drafts replies for approval.</li>
+      </ul></div></div>
+    <div class="job reveal"><p>Feb — May 2026</p><div>
+      <span class="mono red-text">Internship · Remote</span><h3>LLM Post-Training Intern</h3><p>Ethara AI</p>
+      <ul class="bullets"><li>Judged model answers and made evaluation data for text, audio, image and video.</li></ul></div></div>
+    <div class="job reveal"><p>2024 — 2026</p><div>
+      <span class="mono red-text">Education</span><h3>M.Sc. Data Science and Big Data Analytics</h3><p>MIT World Peace University, Pune. GPA 9.09.</p></div></div>
+    <div class="job reveal"><p>2021 — 2024</p><div>
+      <span class="mono red-text">Education</span><h3>B.Sc. IT (Data Science)</h3><p>Pillai College of Arts, Commerce and Science, Panvel.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="double"></div>
+    <div class="section-head"><span class="mono red-text">02</span><h2>Classifieds</h2><span class="mono">Skills and tools</span></div>
+    <h2 class="headline reveal">What I <em>work with.</em></h2>
+    <div class="ads">
+      <div class="ad"><h3>AI and agents</h3><p>LLMs · RAG · Multi-agent systems · Tool calling · MCP · Gemini, Claude, GPT</p></div>
+      <div class="ad"><h3>Speech and models</h3><p>PyTorch · Hugging Face · LoRA · Speech recognition · pyannote · WER evaluation</p></div>
+      <div class="ad"><h3>Backend</h3><p>FastAPI · REST APIs · Webhooks · PostgreSQL · pgvector · OAuth/PKCE</p></div>
+      <div class="ad"><h3>Cloud and tools</h3><p>AWS (EC2, S3) · Google Cloud Run · Docker · Linux · GitHub Actions</p></div>
+      <div class="ad"><h3>Languages</h3><p>Python · SQL · TypeScript · C#<br>Hindi · Marathi · English</p></div>
+      <div class="ad wanted"><h3>Wanted</h3><p>Hard AI problems with real users.</p><a href="mailto:gyangupta6645@gmail.com">gyangupta6645@gmail.com</a></div>
+    </div>
+  </section>
+
+  <nav class="turn" aria-label="Next pages">
+    <a href="projects.html"><span class="mono red-text" data-icon="left">Previous page</span><b>Projects</b><i>Everything on file, sorted by topic.</i></a>
+    <a href="index.html"><span class="mono red-text" data-icon="right">Turn the page</span><b>Front page</b><i>Back to the lead story and the films.</i></a>
+  </nav>
+</main>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+  $$("[data-icon]").forEach((label) => label.insertAdjacentHTML("beforeend", ` ${ICONS[label.dataset.icon]}`));
+  startMovement();
+</script>
+</body>
+</html>
