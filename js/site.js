@@ -70,7 +70,7 @@ function drawHeader() {
         <span>${ME.paper}</span><span>${ME.name}</span></a>
       <nav aria-label="Pages">${links}</nav>
       <a class="resume" href="${ME.resume}" target="_blank">Résumé${ICONS.out}</a>
-      <a class="button red" href="index.html#contact">Write in</a>
+      <button class="button ask-button" data-ask>Ask anything about Gyan</button>
       <button class="contents" aria-expanded="false">Contents</button>
     </div></header>`
   );

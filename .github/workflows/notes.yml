@@ -1,0 +1,24 @@
+# Every night: collect the notes the assistant reads, and save them if something changed.
+name: Notes for the assistant
+on:
+  schedule:
+    - cron: "30 19 * * *" # 01:00 in India
+  workflow_dispatch:
+  push:
+    paths: ["js/data.js", "assistant/collect.mjs"]
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node assistant/collect.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assistant/notes.json
+          git diff --cached --quiet || (git commit -m "Update the assistant's notes" && git push)
