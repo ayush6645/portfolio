@@ -44,3 +44,4 @@
 
 @media (max-width: 1000px) { .top .wrap:has(.ask-button) { gap: 16px; } .top .resume { display: none; } }
 @media (max-width: 860px) { .ask-float { display: inline-flex; } .desk { border-left: 0; } }
+.person > * { margin-top: 10px; }

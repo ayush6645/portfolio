@@ -48,7 +48,7 @@ function openDesk(from) {
   document.body.classList.add("asking");
   if (!desk.open) desk.show();
   box.focus();
-  loadCheck().catch(() => {}); // tried again with the first question
+  if (!pass) checkEarly();
 }
 
 function closeDesk() {
@@ -61,6 +61,7 @@ function closeDesk() {
 let checkReady;
 let widget;
 let passed;
+let pass; // given by the server after one check
 
 function loadCheck() {
   checkReady ??= new Promise((done, fail) => {
@@ -77,10 +78,15 @@ function loadCheck() {
   return checkReady;
 }
 
+function status(text) {
+  const label = $(".setting .mono");
+  if (label) label.textContent = text;
+}
+
 async function provePerson() {
   await loadCheck();
   return new Promise((done, fail) => {
-    const giveUp = setTimeout(() => fail(new Error("The check for bots took too long. Please try again.")), 60000);
+    const giveUp = setTimeout(() => fail(new Error("The check for bots took too long. Please try again.")), 120000);
     passed = (token) => (clearTimeout(giveUp), done(token));
     if (widget) turnstile.reset(widget);
     else {
@@ -88,11 +94,32 @@ async function provePerson() {
         sitekey: ASK.siteKey,
         appearance: "interaction-only",
         execution: "execute",
+        theme: "light",
+        "before-interactive-callback": () => status((waitingFor = "Please tick the box below")),
+        "after-interactive-callback": () => status((waitingFor = "Looking it up")),
         callback: (token) => passed(token),
       });
     }
     turnstile.execute(widget);
   });
+}
+
+// The check starts when the chat opens, so the first answer does not wait for it.
+let early;
+let waitingFor = "Looking it up";
+function checkEarly() {
+  if (early && Date.now() - early.time < 240000) return; // a check is good for 5 minutes
+  early = { time: Date.now(), token: provePerson() };
+  early.token.catch(() => (early = null)); // tried again with the question
+}
+
+async function takeCheck() {
+  checkEarly();
+  status(waitingFor);
+  const result = await early.token;
+  early = null; // each check works once
+  status("Looking it up");
+  return result;
 }
 
 // ---------- The talk ----------
@@ -138,16 +165,21 @@ function proof(sources) {
 }
 
 async function fetchAnswer(question) {
-  const token = await provePerson();
+  const token = pass ? "" : await takeCheck();
   const response = await fetch(ASK.url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, token, history: turns.slice(-4) }),
+    body: JSON.stringify({ question, token, pass, history: turns.slice(-4) }),
   }).catch(() => {
     throw new Error("The assistant can't be reached. Please try again.");
   });
+  if (response.status === 403 && pass) {
+    pass = null; // too old: check once more
+    return fetchAnswer(question);
+  }
   const result = await response.json();
   if (!response.ok) throw new Error(result.error);
+  pass = result.pass;
   return result;
 }
 
