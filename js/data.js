@@ -141,6 +141,7 @@ const PROJECTS = [
     stack: ["Python", "LangGraph", "LangChain", "Gemini", "Tavily", "Starlette"],
     image: "property.jpg",
     film: "property.mp4",
+    drive: "https://drive.google.com/file/d/1d2uTzhmcDYp1LJqgFn_BENcZBufXz-9S/view",
     length: "1:47",
     repo: "property_research_agent",
   },
