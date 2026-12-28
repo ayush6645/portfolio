@@ -14,10 +14,10 @@ $(".masthead").innerHTML = [...ME.name]
 
 $("#down").innerHTML = ICONS.down;
 $("#here").innerHTML =
-  sideLink("#numbers", "By the numbers", "down") +
   sideLink("#features", "Films and features", "down") +
   sideLink("#clippings", "Certificates", "down") +
-  sideLink("#contact", "Contact", "down");
+  sideLink("#contact", "Contact", "down") +
+  sideLink("#numbers", "By the numbers", "down");
 $("#pages").innerHTML =
   sideLink("projects.html", "All projects", "right") + sideLink("about.html", "About me", "right");
 $("#online").innerHTML =
